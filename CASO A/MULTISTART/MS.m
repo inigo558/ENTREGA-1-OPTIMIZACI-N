@@ -77,11 +77,9 @@ options_traj = optimset( ...
     'TolFun', 1e-6, ...
     'TolX', 1e-6);
 
-% Ejecutar de nuevo la mejor ejecución (desde mismo punto que dio best_f)
+% Ejecutar de nuevo la mejor ejecución 
 x0_best = domain_lower + (domain_upper - domain_lower) * rand(n, 1);
 
-% Para reproducibilidad, usamos mismo seed si es posible
-% (alternativa: guardar x0 de mejor ejecución en el loop anterior)
 for trial = 1:best_idx
     x0_best = domain_lower + (domain_upper - domain_lower) * rand(n, 1);
 end
@@ -119,7 +117,7 @@ title(sprintf('Boxplot: min=%.3g, Q1=%.3g, med=%.3g, Q3=%.3g, max=%.3g', ...
     quantile(all_f_values,0.75), max(all_f_values)));
 grid on;
 
-% Tasa de éxito (umbral configurable)
+% Tasa de éxito 
 threshold = 1e-3;
 success_rate = mean(all_f_values < threshold);
 fprintf('Tasa de éxito (f < %.1e): %.2f%%\n', threshold, 100*success_rate);

@@ -77,7 +77,7 @@ end
 if ~isempty(u_sino_z)
     [u_sino_z, idx] = sort(u_sino_z);
     v_sino_z = v_sino_z(idx);
-    plot(u_sino_z, v_sino_z, '-', 'Color', [0 0.8 0.8], 'LineWidth', 3.5);  % Cian para Penalty
+    plot(u_sino_z, v_sino_z, '-', 'Color', [0 0.8 0.8], 'LineWidth', 3.5);  
 end
 
 % ========================================================================
