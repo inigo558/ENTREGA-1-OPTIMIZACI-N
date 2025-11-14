@@ -6,7 +6,7 @@ clear; clc; close all;
 %% 1. FUNCIÓN OBJETIVO
 myObjective = @(x) 1 + sum(x.^2)/4000 - prod(cos(x./sqrt((1:5)')));
 
-%% 2. PUNTO INICIAL ÚNICO (para ver el progreso bien)
+%% 2. PUNTO INICIAL ÚNICO 
 x0 = [-256.8462, 242.7632, -121.8835, 40.7421, -320.9286]';
 
 fprintf('\n========== DESCENSO POR GRADIENTE CON VISUALIZACIÓN ==========\n');
